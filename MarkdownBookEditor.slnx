@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="MarkdownBook.Editor.Core/MarkdownBook.Editor.Core.csproj" />
+  <Project Path="MarkdownBook.Editor.Shared/MarkdownBook.Editor.Shared.csproj" />
+  <Project Path="MarkdownBook.Editor.Tests/MarkdownBook.Editor.Tests.csproj" />
+  <Project Path="MarkdownBook.Editor.UI/MarkdownBook.Editor.UI.csproj" />
+</Solution>

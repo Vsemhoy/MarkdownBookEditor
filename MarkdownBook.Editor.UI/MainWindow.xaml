@@ -1,0 +1,290 @@
+﻿<Window x:Class="MarkdownBook.Editor.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MarkdownBook.Editor.UI"
+        mc:Ignorable="d"
+        DataContext="{Binding RelativeSource={RelativeSource Self}}"
+        Title="Markdown Book Editor" Height="600" Width="900"
+        xmlns:avalonedit="clr-namespace:ICSharpCode.AvalonEdit;assembly=ICSharpCode.AvalonEdit"
+        MinHeight="400"
+        MinWidth="600">
+    <Grid VerticalAlignment="Stretch">
+        <!-- Верхняя панель инструментов -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Menu Grid.Row="0">
+            <MenuItem Header="_File">
+                <MenuItem Header="_New"  Name="Btn_CreateDocument" Click="Btn_CreateDocument_Click" InputGestureText="Ctrl+N"/>
+                <MenuItem Header="_Open" Name="Btn_OpenDocunemt"   Click="Btn_OpenDocunemt_Click"  InputGestureText="Ctrl+O"/>
+                <MenuItem Header="_Save" Name="Btn_SaveDocument"   Click="Btn_SaveDocument_Click" InputGestureText="Ctrl+S"/>
+                <MenuItem Header="Save _As..."/>
+            </MenuItem>
+            <MenuItem Header="_Edit">
+                <MenuItem Header="_Undo" InputGestureText="Ctrl+Z"/>
+                <MenuItem Header="_Redo" InputGestureText="Ctrl+Y"/>
+                <Separator/>
+                <MenuItem Header="Cu_t"    InputGestureText="Ctrl+X"/>
+                <MenuItem Header="_Copy"   InputGestureText="Ctrl+C"/>
+                <MenuItem Header="_Paste"  InputGestureText="Ctrl+V"/>
+            </MenuItem>
+        </Menu>
+
+        <Grid 
+            Name="ToolbarBox"
+            Grid.Row="1"
+            VerticalAlignment="Top"
+            Height="30"
+            Background="DarkGray">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel 
+                Grid.Column="0" 
+                Orientation="Horizontal" Height="{Binding TopHeight}" VerticalAlignment="Top">
+                
+                <Button
+                    Background="Transparent"
+                    Name="Btn_DocBrowserToggler"
+                    Click="Btn_DocBrowserToggler_Click"
+                    BorderThickness="0"
+                    >
+                    <Grid Width="24" Height="26"
+                            Margin="9, 2, 9, 2"
+                          >
+
+                        <Path 
+                            Name="Btn_DocBrowserIcon"
+                            Data="M1,1 L7,1 L7,7 L1,7 Z M9,1 L15,1 L15,7 L9,7 Z M17,1 L23,1 L23,7 L17,7 Z 
+                   M1,9 L7,9 L7,15 L1,15 Z M9,9 L15,9 L15,15 L9,15 Z M17,9 L23,9 L23,15 L17,15 Z 
+                   M1,17 L7,17 L7,23 L1,23 Z M9,17 L15,17 L15,23 L9,23 Z M17,17 L23,17 L23,23 L17,23 Z" 
+                    Fill="DimGray"/>
+                    </Grid>
+                </Button>
+                <Separator Width="1" Background="Gray" Margin="5,0"/>
+
+            </StackPanel>
+
+            <TextBlock Grid.Column="1" 
+               Name="TextBlock_FileName"
+               VerticalAlignment="Center" 
+               HorizontalAlignment="Center"
+                Height="{Binding TopHeight}"
+               FontWeight="Bold"/>
+
+            <StackPanel
+                Grid.Column="2"
+                Orientation="Horizontal" Height="{Binding TopHeight}" VerticalAlignment="Top">
+               
+                <Separator Width="1" Background="Gray" Margin="5,0"/>
+                <Button Content="Toggle Toolx" Name="Btn_ToolBoxToggler" Click="Btn_ToolBoxToggler_Click" />
+            </StackPanel>
+
+        </Grid>
+
+        <!-- Основная область с разделением -->
+        <Grid 
+            Grid.Row="2"
+             Background="Aqua">
+
+            <!-- Сплиттер для ресайза колонок -->
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Левая панель (дерево файлов) -->
+            <Grid
+                Background="White"
+                Name="Panel_DocBrowser"
+                Grid.Column="0"
+                VerticalAlignment="Stretch"
+                >
+                <Grid >
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Grid Grid.Row="0">
+                        <Grid
+                            HorizontalAlignment="Stretch">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <Button
+                                Grid.Column="0"
+                                Padding="3"
+                                Content="Doc structure"
+                                
+                                />
+                            <Button
+                                Grid.Column="1"
+                                Padding="3"
+                                Content="Images" />
+                            
+                        </Grid>
+                    </Grid>
+                    <TreeView
+                        Padding="0,12,0,0"
+                        Grid.Row="1"
+                        Background="FloralWhite"
+                        Name="DocumentTreeView"
+                        AllowDrop="True"
+                        MouseDown="DocumentTreeView_MouseDown"
+                        DragOver="DocumentTreeView_DragOver"
+                        Drop="DocumentTreeView_Drop"
+                        SelectedItemChanged="DocumentTreeView_SelectedItemChanged"
+                        MouseUp="DocumentTreeView_MouseUp"
+                        PreviewMouseDown="DocumentTreeView_PreviewMouseDown"
+                        PreviewMouseUp="DocumentTreeView_PreviewMouseUp"
+                        MouseMove="DocumentTreeView_MouseMove"
+                        PreviewMouseMove="DocumentTreeView_PreviewMouseMove"
+                        >
+                    
+                    </TreeView>
+                </Grid>
+
+
+            </Grid>
+
+            
+  
+            <Grid
+                Background="White"
+                Name="Panel_MainBody"
+                Grid.Column="1"
+                >
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid
+                    Name="Panel_Body_Otwrap"
+                    Grid.Column="0"
+                    VerticalAlignment="Stretch">
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid
+                        Background="DimGray"
+                        
+                        Grid.Row="0">
+                        <Label MouseDoubleClick="Label_MouseDoubleClick">
+                        <TextBlock
+                            Name="fileNameInHeader"
+                            Padding="3"
+                            Foreground="White"
+                            FontSize="14"
+                            
+                            Text="Filename" />
+                        </Label>
+                        <Grid 
+                            HorizontalAlignment="Stretch"
+                            Name="fileNameEditorBlock"
+                            >
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox 
+                                Grid.Column="0"
+                                Name="FileNameInput" TextChanged="FileNameInput_TextChanged" 
+                                     FontSize="14"
+                                Padding="6"
+                                     />
+                            <Button
+                                Grid.Column="1"
+                                Padding="6,0,6,0"
+                                FontSize="14"
+                                Name="Btn_SaveFileName" Click="Btn_SaveFileName_Click" Content="Save"></Button>
+                            <Button 
+                                Grid.Column="2"
+                                FontSize="14"
+                                Padding="6,0,6,0"
+                                Name="Btn_DiscardSaveFileName" Click="Btn_DiscardSaveFileName_Click" Content="Discard"></Button>
+                        </Grid>
+                            
+                    </Grid>
+
+
+                 
+                    <Grid
+                        Name="Panel_Body"
+                        Grid.Row="1"
+                    >
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="300" MinWidth="200" />
+                            <ColumnDefinition Width="5"  />
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                   
+                    <!--<StackPanel>
+                        <TextBox Name="InputTextBox" Width="200" Margin="10" TextChanged="InputTextBox_TextChanged"/>
+                        <TextBlock Name="OutputTextBlock" Width="200" Margin="10" VerticalAlignment="Center" Text="{Binding Path=Text, ElementName=InputTextBox}"/>
+                        <TextBlock Name="TimeTextBlock" Width="200" Margin="10" VerticalAlignment="Center"/>
+                    </StackPanel>-->
+                    <!-- Редактор Markdown -->
+
+                        <Border Grid.Column="0" >
+                            <avalonedit:TextEditor 
+                                Grid.Column="0"
+                                Padding="1"
+                                Background="WhiteSmoke"
+                        
+                                Name="markdownEditor"
+                                ShowLineNumbers="True"
+                                WordWrap="True"
+                                SyntaxHighlighting="Markdown"
+                                TextChanged="markdownEditor_TextChanged"
+                                
+                                />
+                        </Border>
+
+                        <GridSplitter Grid.Column="1" Width="1" Background="Gray" 
+                            ResizeBehavior="PreviousAndNext"/>
+
+                        <Border Grid.Column="2"
+                                Background="White">
+                            <!-- Предпросмотр -->
+                            
+                                <ScrollViewer
+                                     
+                        Grid.Column="1" >
+                                <wv2:WebView2 x:Name="webPreview"
+                                    xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf" />
+                            </ScrollViewer>
+                            
+                        </Border>
+                    </Grid>
+                </Grid>
+
+                <Grid
+                    Name="Panel_ToolBox"
+                Grid.Column="1"
+                    >
+                    <TextBlock Text="Hello panel! gdfg" />
+                </Grid>
+                
+            </Grid>
+
+
+        </Grid>
+
+    </Grid>
+</Window>
