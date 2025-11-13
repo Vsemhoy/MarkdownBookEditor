@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MarkdownBook.Editor.Core.Services;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -20,9 +21,11 @@ namespace MarkdownBook.Editor.UI.Viewports
     /// </summary>
     public partial class HelloView : UserControl
     {
-        public HelloView()
+        private BookService bookService; 
+        public HelloView(BookService _bookService)
         {
             InitializeComponent();
+            this.bookService = _bookService;
         }
     }
 }

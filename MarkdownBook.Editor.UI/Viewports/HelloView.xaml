@@ -6,7 +6,70 @@
              xmlns:local="clr-namespace:MarkdownBook.Editor.UI.Viewports"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800">
-    <Grid>
+    
+    
+    <Grid Background="White"
+          Name="elHelloBody"
+          VerticalAlignment="Stretch">
+       
+        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
             
+        <Grid
+        Grid.Row="0"
+        >
+
+
+            <TextBlock Text="Markdown Book Editor" FontSize="24" FontWeight="Bold" Margin="10"/>
+
+        </Grid>
+        
+        <Grid
+            Grid.Row="1"
+            Background="DimGray"
+                >
+            <TextBlock    Text="MarkBook V0.1"/>
+        </Grid>
+
+        <Grid
+            Grid.Row="2"
+                >
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid Grid.Column="0">
+                    
+                </Grid>
+                <Grid Grid.Column="1">
+                    <StackPanel >
+                    <TextBlock Text="Открыть" MouseDown="Open_Click" Cursor="Hand" Foreground="Blue" TextDecorations="Underline" Margin="10,5"/>
+                    <TextBlock Text="Создать" MouseDown="Create_Click" Cursor="Hand" Foreground="Blue" TextDecorations="Underline" Margin="10,5"/>
+                        
+                    </StackPanel>
+                </Grid>
+                <Grid Grid.Column="2">
+
+                    <ListBox
+                        Name="elRecentFileBox"
+                        ItemsSource="{Binding RecentFiles}"
+                        SelectedItem="{Binding SelectedFile}">
+                        <!-- ItemTemplate с отображением файлов -->
+                    </ListBox>
+                </Grid>
+
+            </Grid>
+        </Grid>
+
     </Grid>
+
+
 </UserControl>
+   

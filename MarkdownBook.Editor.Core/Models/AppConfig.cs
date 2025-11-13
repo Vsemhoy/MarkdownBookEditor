@@ -9,6 +9,15 @@ namespace MarkdownBook.Editor.Core.Models
     public class AppConfig
     {
         // Название программы
+
+        public string appDataPath = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "MarkdownBookEditor", "settings.json"
+        );
+        public string appDataRecentPath = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "MarkdownBookEditor", "recentfiles.json"
+        );
         public string ApplicationName { get; set; } = "Markdown Book Editor";
 
         // Расширение файла книги
@@ -35,6 +44,8 @@ namespace MarkdownBook.Editor.Core.Models
         {
             ".png", ".jpg", ".jpeg", ".gif", ".bmp", ".svg"
         };
+
+
 
         // Размер миниатюр
         public int ThumbnailWidth { get; set; } = 150;
