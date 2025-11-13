@@ -1418,67 +1418,8 @@ namespace MarkdownBook.Editor.UI
                 this.DraggedItem = null;
                 return;
             }
-            //if (_dragStartPoint.HasValue && e.LeftButton == MouseButtonState.Pressed && _dragItem != null)
-            //{
-            //    var currentPoint = e.GetPosition(DocumentTreeView);
-            //    var delta = Point.Subtract(currentPoint, _dragStartPoint.Value);
 
-            //    // Используем системный порог — это важно!
-            //    if (Math.Abs(delta.X) > SystemParameters.MinimumHorizontalDragDistance ||
-            //        Math.Abs(delta.Y) > SystemParameters.MinimumVerticalDragDistance)
-            //    {
-            //        // Очищаем состояние, чтобы не запускать drag дважды
-            //        var item = _dragItem;
-            //        _dragStartPoint = null;
-            //        _dragItem = null;
-                    
-
-            //        // Запускаем drag
-            //        var data = new DataObject("FileSystemItem", item);
-            //        DragDrop.DoDragDrop(DocumentTreeView, data, DragDropEffects.Move);
-            //    } else
-            //    {
-            //        this.DraggedItem = null;
-            //    }
-            //}
         }
 
-
-
-
-
-
-
-        //private void UpdatePreview()
-        //{
-        //    try
-        //    {
-
-        //        if (string.IsNullOrEmpty(this.content))
-        //        {
-        //            previewBox.Document.Blocks.Clear();
-        //            return;
-        //        }
-
-
-
-
-        //        //// Конвертируем Markdown в HTML
-        //        //var html = Markdown.ToHtml(this.content);
-
-        //        //// Создаем новый документ для предпросмотра
-        //        //var document = new System.Windows.Documents.FlowDocument();
-
-        //        //// Добавляем содержимое (можно улучшить с помощью HTML парсера)
-        //        //var paragraph = new System.Windows.Documents.Paragraph(new System.Windows.Documents.Run(html));
-        //        //document.Blocks.Add(paragraph);
-
-        //        //previewBox.Document = document;
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        MessageBox.Show($"Ошибка при обновлении предпросмотра: {ex.Message}");
-        //    }
-        //}
     }
 }
